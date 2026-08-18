@@ -1,0 +1,2582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>CareerLens AI Assistant</title>
+
+<style>
+
+:root{
+    --bg:#ffffff;
+    --side:#f7f7f8;
+    --text:#171717;
+    --muted:#707070;
+    --border:#e5e5e5;
+    --accent:#111111;
+    --bubble:#f1f1f1;
+    --danger:#c62828;
+    --success:#16834b;
+    --blue:#2563eb;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html,
+body{
+    margin:0;
+    width:100%;
+    height:100%;
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    color:var(--text);
+    background:var(--bg);
+}
+
+button,
+input,
+textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none!important;
+}
+
+.app{
+    height:100vh;
+    display:flex;
+}
+
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+
+.sidebar{
+    width:280px;
+    background:var(--side);
+    border-right:1px solid var(--border);
+    padding:14px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:5px 6px 12px;
+}
+
+.logo{
+    width:36px;
+    height:36px;
+    border-radius:10px;
+    background:#111;
+    color:#fff;
+    display:grid;
+    place-items:center;
+    font-size:13px;
+    font-weight:700;
+}
+
+.brand strong{
+    font-size:14px;
+}
+
+.brand small{
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+    margin-top:2px;
+}
+
+.btn{
+    border:1px solid var(--border);
+    background:#fff;
+    border-radius:9px;
+    padding:10px 12px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#f2f2f2;
+}
+
+.btn.primary{
+    background:#111;
+    color:#fff;
+    border-color:#111;
+}
+
+.btn.danger{
+    color:var(--danger);
+}
+
+.file-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:8px;
+}
+
+.label{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--muted);
+    font-weight:700;
+}
+
+.file-list{
+    overflow:auto;
+    flex:1;
+    min-height:0;
+}
+
+.file{
+    padding:10px;
+    border-radius:9px;
+    margin-top:5px;
+    border:1px solid transparent;
+    cursor:pointer;
+}
+
+.file:hover{
+    background:#fff;
+    border-color:var(--border);
+}
+
+.file-name{
+    font-size:12px;
+    font-weight:600;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.file-meta{
+    font-size:10px;
+    color:var(--muted);
+    margin-top:4px;
+}
+
+.file-actions{
+    display:flex;
+    gap:5px;
+    margin-top:8px;
+}
+
+.file-action{
+    font-size:10px;
+    padding:5px 7px;
+    border-radius:6px;
+    border:1px solid var(--border);
+    background:#fff;
+}
+
+.file-action:hover{
+    background:#f3f3f3;
+}
+
+.account{
+    border-top:1px solid var(--border);
+    padding-top:12px;
+}
+
+.account-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+}
+
+.avatar{
+    width:32px;
+    height:32px;
+    border-radius:9px;
+    background:#111;
+    color:#fff;
+    display:grid;
+    place-items:center;
+    font-size:12px;
+}
+
+
+/* ============================================================
+   MAIN
+   ============================================================ */
+
+.main{
+    flex:1;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+}
+
+.topbar{
+    height:58px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 20px;
+}
+
+.top-title{
+    font-size:15px;
+}
+
+.status{
+    font-size:12px;
+    color:var(--muted);
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#15a05d;
+}
+
+
+/* ============================================================
+   CHAT
+   ============================================================ */
+
+.chat-scroll{
+    flex:1;
+    overflow:auto;
+    padding:28px 20px 160px;
+}
+
+.chat{
+    max-width:860px;
+    margin:auto;
+}
+
+.welcome{
+    text-align:center;
+    padding:10vh 20px 30px;
+}
+
+.welcome .big-logo{
+    width:64px;
+    height:64px;
+    border-radius:18px;
+    background:#111;
+    color:#fff;
+    display:grid;
+    place-items:center;
+    margin:0 auto 18px;
+    font-size:20px;
+    font-weight:700;
+}
+
+.welcome h1{
+    margin:0;
+    font-size:28px;
+}
+
+.welcome p{
+    color:var(--muted);
+    line-height:1.6;
+    max-width:650px;
+    margin:10px auto;
+}
+
+.suggestions{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    max-width:700px;
+    margin:26px auto;
+}
+
+.suggestion{
+    text-align:left;
+    border:1px solid var(--border);
+    background:#fff;
+    border-radius:10px;
+    padding:13px;
+    cursor:pointer;
+}
+
+.suggestion:hover{
+    background:#f7f7f7;
+}
+
+.suggestion b{
+    font-size:13px;
+}
+
+.suggestion span{
+    display:block;
+    color:var(--muted);
+    font-size:12px;
+    margin-top:4px;
+}
+
+
+/* ============================================================
+   MESSAGES
+   ============================================================ */
+
+.msg{
+    display:flex;
+    margin:14px 0;
+}
+
+.msg.user{
+    justify-content:flex-end;
+}
+
+.bubble{
+    max-width:78%;
+    line-height:1.6;
+    font-size:15px;
+    white-space:pre-wrap;
+    word-break:break-word;
+}
+
+.user .bubble{
+    background:var(--bubble);
+    padding:10px 15px;
+    border-radius:17px;
+}
+
+.assistant{
+    gap:10px;
+}
+
+.assistant .avatar{
+    width:30px;
+    height:30px;
+    flex:0 0 30px;
+    font-size:10px;
+}
+
+.error{
+    color:var(--danger);
+}
+
+
+/* ============================================================
+   COMPOSER
+   ============================================================ */
+
+.composer-area{
+    border-top:1px solid var(--border);
+    padding:12px 20px 14px;
+    background:#fff;
+}
+
+.composer{
+    max-width:860px;
+    margin:auto;
+    border:1px solid #d9d9d9;
+    border-radius:15px;
+    padding:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,.04);
+}
+
+.attachment-bar{
+    display:none;
+    padding:4px 7px 7px;
+}
+
+.attachment-bar.active{
+    display:flex;
+}
+
+.attachment-chip{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:#f2f2f2;
+    border:1px solid #dedede;
+    border-radius:9px;
+    padding:7px 9px;
+    max-width:100%;
+}
+
+.attachment-icon{
+    width:25px;
+    height:25px;
+    border-radius:7px;
+    background:#111;
+    color:#fff;
+    display:grid;
+    place-items:center;
+    font-size:11px;
+}
+
+.attachment-info{
+    min-width:0;
+    flex:1;
+}
+
+.attachment-name{
+    font-size:11px;
+    font-weight:600;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.attachment-meta{
+    font-size:9px;
+    color:var(--muted);
+    margin-top:2px;
+}
+
+.remove-attachment{
+    width:25px;
+    height:25px;
+    border:0;
+    border-radius:7px;
+    background:transparent;
+    cursor:pointer;
+    color:var(--muted);
+}
+
+.remove-attachment:hover{
+    background:#e5e5e5;
+}
+
+.composer-row{
+    display:flex;
+    align-items:flex-end;
+    gap:7px;
+}
+
+textarea{
+    border:0;
+    outline:0;
+    resize:none;
+    flex:1;
+    min-height:24px;
+    max-height:150px;
+    padding:8px 9px;
+    background:transparent;
+}
+
+.attach-btn{
+    width:38px;
+    height:38px;
+    border:0;
+    border-radius:10px;
+    background:#f1f1f1;
+    color:#111;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.attach-btn:hover{
+    background:#e8e8e8;
+}
+
+.send{
+    width:38px;
+    height:38px;
+    border:0;
+    border-radius:10px;
+    background:#111;
+    color:#fff;
+    cursor:pointer;
+}
+
+.send:disabled{
+    opacity:.45;
+}
+
+.hint{
+    text-align:center;
+    font-size:10px;
+    color:var(--muted);
+    margin-top:7px;
+}
+
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.48);
+    display:grid;
+    place-items:center;
+    padding:20px;
+    z-index:20;
+}
+
+.card{
+    background:#fff;
+    width:min(440px,100%);
+    border-radius:16px;
+    padding:24px;
+    box-shadow:0 20px 60px rgba(0,0,0,.2);
+}
+
+.card h2{
+    margin:0 0 6px;
+}
+
+.sub{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.5;
+}
+
+.field{
+    margin-top:14px;
+}
+
+.field label{
+    display:block;
+    font-size:12px;
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.field input{
+    width:100%;
+    padding:11px 12px;
+    border:1px solid #d7d7d7;
+    border-radius:9px;
+    outline:none;
+}
+
+.field input:focus{
+    border-color:#111;
+}
+
+.actions{
+    display:flex;
+    gap:8px;
+    margin-top:18px;
+}
+
+.actions .btn{
+    flex:1;
+}
+
+.switch{
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    margin-top:14px;
+}
+
+.switch button{
+    border:0;
+    background:none;
+    text-decoration:underline;
+    cursor:pointer;
+}
+
+.alert{
+    margin-top:12px;
+    border-radius:9px;
+    padding:10px;
+    font-size:12px;
+    background:#fbe9e7;
+    color:var(--danger);
+}
+
+.drop{
+    border:1px dashed #aaa;
+    border-radius:12px;
+    padding:26px;
+    text-align:center;
+    margin-top:16px;
+}
+
+.drop input{
+    margin-top:12px;
+}
+
+.progress{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:10px;
+}
+
+.success-text{
+    color:var(--success);
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media(max-width:800px){
+
+    .sidebar{
+        width:220px;
+    }
+
+    .suggestions{
+        grid-template-columns:1fr;
+    }
+
+    .bubble{
+        max-width:88%;
+    }
+
+}
+
+@media(max-width:620px){
+
+    .sidebar{
+        display:none;
+    }
+
+    .topbar{
+        padding:0 12px;
+    }
+
+    .chat-scroll{
+        padding:18px 12px 150px;
+    }
+
+    .composer-area{
+        padding:10px 10px 12px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ============================================================
+     AUTH MODAL
+     ============================================================ -->
+
+<div
+    id="authModal"
+    class="modal"
+>
+
+    <div class="card">
+
+        <div class="logo">CL</div>
+
+        <h2
+            id="authTitle"
+            style="margin-top:14px"
+        >
+            Sign in
+        </h2>
+
+        <div class="sub">
+            Sign in to your CareerLens account.
+            Your career data and conversations are isolated
+            to your account.
+        </div>
+
+        <div class="field">
+
+            <label>
+                Email
+            </label>
+
+            <input
+                id="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+            >
+
+        </div>
+
+
+        <div class="field">
+
+            <label>
+                Password
+            </label>
+
+            <input
+                id="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="At least 6 characters"
+            >
+
+        </div>
+
+
+        <div
+            id="authError"
+            class="alert hidden"
+        ></div>
+
+
+        <div class="actions">
+
+            <button
+                class="btn primary"
+                id="authSubmit"
+            >
+                Sign in
+            </button>
+
+        </div>
+
+
+        <div class="switch">
+
+            <span id="switchText">
+                New user?
+            </span>
+
+            <button id="switchAuth">
+                Create an account
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ============================================================
+     UPLOAD MODAL
+     ============================================================ -->
+
+<div
+    id="uploadModal"
+    class="modal hidden"
+>
+
+    <div class="card">
+
+        <h2>
+            Add career data
+        </h2>
+
+        <div class="sub">
+
+            Upload CSV, XLS, XLSX or JSON.
+
+            CareerLens will process the file with Pandas
+            and store the structured data inside your
+            private Firestore account.
+
+        </div>
+
+
+        <div class="drop">
+
+            <div style="font-size:13px;font-weight:600">
+                Choose your career dataset
+            </div>
+
+            <div
+                class="sub"
+                style="margin-top:5px"
+            >
+                Maximum file size:
+                <span id="maxFileText">10 MB</span>
+            </div>
+
+            <input
+                id="fileInput"
+                type="file"
+                accept=".csv,.xls,.xlsx,.json"
+            >
+
+        </div>
+
+
+        <div
+            id="uploadStatus"
+            class="progress"
+        ></div>
+
+
+        <div class="actions">
+
+            <button
+                class="btn"
+                id="closeUpload"
+            >
+                Cancel
+            </button>
+
+            <button
+                class="btn primary"
+                id="uploadBtn"
+            >
+                Add dataset
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ============================================================
+     MAIN APPLICATION
+     ============================================================ -->
+
+<div
+    class="app hidden"
+    id="app"
+>
+
+
+    <!-- ========================================================
+         SIDEBAR
+         ======================================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="brand">
+
+            <div class="logo">
+                CL
+            </div>
+
+            <div>
+
+                <strong>
+                    CareerLens AI Assistant
+                </strong>
+
+                <small>
+                    Career-focused AI assistant
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="btn primary"
+            id="newChat"
+        >
+            ＋ New chat
+        </button>
+
+
+        <button
+            class="btn"
+            id="openUpload"
+        >
+            ＋ Add career data
+        </button>
+
+
+        <div class="file-head">
+
+            <span class="label">
+                My datasets
+            </span>
+
+            <button
+                class="btn"
+                id="refreshFiles"
+                style="padding:5px 7px"
+                title="Refresh datasets"
+            >
+                ↻
+            </button>
+
+        </div>
+
+
+        <div
+            class="file-list"
+            id="fileList"
+        >
+
+            <div class="sub">
+                Loading…
+            </div>
+
+        </div>
+
+
+        <div class="account">
+
+            <div class="account-row">
+
+                <div
+                    style="
+                    display:flex;
+                    gap:9px;
+                    align-items:center;
+                    min-width:0
+                    "
+                >
+
+                    <div
+                        class="avatar"
+                        id="avatar"
+                    >
+                        U
+                    </div>
+
+
+                    <div
+                        style="
+                        min-width:0
+                        "
+                    >
+
+                        <strong
+                            id="accountEmail"
+                            style="
+                            font-size:12px;
+                            display:block;
+                            overflow:hidden;
+                            text-overflow:ellipsis
+                            "
+                        >
+                            User
+                        </strong>
+
+                        <small class="sub">
+                            Authenticated
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="btn"
+                    id="logout"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ========================================================
+         MAIN
+         ======================================================== -->
+
+    <main class="main">
+
+
+        <div class="topbar">
+
+            <div class="top-title">
+
+                <strong>
+                    CareerLens AI Assistant
+                </strong>
+
+                <span class="sub">
+                    / your private career workspace
+                </span>
+
+            </div>
+
+
+            <div class="status">
+
+                <span class="dot"></span>
+
+                Secure session
+
+            </div>
+
+        </div>
+
+
+
+        <div
+            class="chat-scroll"
+            id="chatScroll"
+        >
+
+            <div
+                class="chat"
+                id="chat"
+            ></div>
+
+        </div>
+
+
+
+        <!-- ====================================================
+             COMPOSER
+             ==================================================== -->
+
+        <div class="composer-area">
+
+            <div class="composer">
+
+
+                <!-- ATTACHMENT -->
+
+                <div
+                    class="attachment-bar"
+                    id="attachmentBar"
+                >
+
+                    <div class="attachment-chip">
+
+                        <div class="attachment-icon">
+                            📎
+                        </div>
+
+                        <div class="attachment-info">
+
+                            <div
+                                class="attachment-name"
+                                id="attachmentName"
+                            >
+                                Dataset
+                            </div>
+
+                            <div
+                                class="attachment-meta"
+                                id="attachmentMeta"
+                            >
+                                Attached to this chat
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            class="remove-attachment"
+                            id="removeAttachment"
+                            title="Remove dataset from chat"
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="composer-row">
+
+
+                    <button
+                        class="attach-btn"
+                        id="attachButton"
+                        title="Attach career data"
+                    >
+                        📎
+                    </button>
+
+
+                    <textarea
+                        id="input"
+                        rows="1"
+                        placeholder="Ask CareerLens anything..."
+                    ></textarea>
+
+
+                    <button
+                        class="send"
+                        id="send"
+                        title="Send"
+                    >
+                        ➤
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="hint"
+                id="composerHint"
+            >
+                Ask career questions normally.
+                Attach your data when you want CareerLens to analyze it.
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<script>
+
+
+/* ============================================================
+   SHORTCUT
+   ============================================================ */
+
+const $ = id =>
+    document.getElementById(id);
+
+
+/* ============================================================
+   STATE
+   ============================================================ */
+
+let authMode =
+    "login";
+
+let token =
+    sessionStorage.getItem("idToken") || "";
+
+let email =
+    sessionStorage.getItem("email") || "";
+
+let sessionId =
+    sessionStorage.getItem("sessionId") ||
+    crypto.randomUUID();
+
+let attachedDataset =
+    null;
+
+let sending =
+    false;
+
+
+/* ============================================================
+   AUTH
+   ============================================================ */
+
+function setAuthError(message){
+
+    $("authError").textContent =
+        message;
+
+    $("authError").classList.toggle(
+        "hidden",
+        !message
+    );
+}
+
+
+function setAuthMode(mode){
+
+    authMode =
+        mode;
+
+    $("authTitle").textContent =
+        mode === "login"
+            ? "Sign in"
+            : "Create account";
+
+    $("authSubmit").textContent =
+        mode === "login"
+            ? "Sign in"
+            : "Create account";
+
+    $("switchText").textContent =
+        mode === "login"
+            ? "New user?"
+            : "Already have an account?";
+
+    $("switchAuth").textContent =
+        mode === "login"
+            ? "Create an account"
+            : "Sign in";
+
+    setAuthError("");
+}
+
+
+$("switchAuth").onclick = () => {
+
+    setAuthMode(
+        authMode === "login"
+            ? "signup"
+            : "login"
+    );
+
+};
+
+
+async function authSubmit(){
+
+    setAuthError("");
+
+    const e =
+        $("email").value.trim();
+
+    const p =
+        $("password").value;
+
+    if(!e || !p){
+
+        setAuthError(
+            "Email and password are required."
+        );
+
+        return;
+    }
+
+    $("authSubmit").disabled =
+        true;
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/auth/" +
+                (
+                    authMode === "login"
+                        ? "login"
+                        : "signup"
+                ),
+                {
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:JSON.stringify({
+                        email:e,
+                        password:p
+                    })
+                }
+            );
+
+
+        const data =
+            await readJson(response);
+
+
+        if(!response.ok){
+
+            throw new Error(
+                data.error ||
+                "Authentication failed."
+            );
+
+        }
+
+
+        token =
+            data.idToken;
+
+        email =
+            data.email;
+
+
+        sessionStorage.setItem(
+            "idToken",
+            token
+        );
+
+        sessionStorage.setItem(
+            "email",
+            email
+        );
+
+
+        sessionId =
+            crypto.randomUUID();
+
+        sessionStorage.setItem(
+            "sessionId",
+            sessionId
+        );
+
+
+        attachedDataset =
+            null;
+
+
+        await enterApp();
+
+
+    }catch(error){
+
+        setAuthError(
+            error.message
+        );
+
+    }finally{
+
+        $("authSubmit").disabled =
+            false;
+
+    }
+
+}
+
+
+$("authSubmit").onclick =
+    authSubmit;
+
+
+$("password").addEventListener(
+    "keydown",
+    event => {
+
+        if(
+            event.key === "Enter"
+        ){
+
+            authSubmit();
+
+        }
+
+    }
+);
+
+
+/* ============================================================
+   API
+   ============================================================ */
+
+async function readJson(response){
+
+    const contentType =
+        response.headers.get(
+            "content-type"
+        ) || "";
+
+
+    if(
+        contentType.includes(
+            "application/json"
+        )
+    ){
+
+        return await response.json();
+
+    }
+
+
+    const text =
+        await response.text();
+
+
+    return {
+        error:
+            text
+                ? text.slice(0,500)
+                : "Server returned an invalid response."
+    };
+
+}
+
+
+async function api(
+    path,
+    options = {}
+){
+
+    const headers =
+        new Headers(
+            options.headers || {}
+        );
+
+
+    if(token){
+
+        headers.set(
+            "Authorization",
+            "Bearer " + token
+        );
+
+    }
+
+
+    if(
+        options.body instanceof FormData
+    ){
+
+        // Browser automatically sets multipart boundary.
+
+    }else if(
+        options.body &&
+        !headers.has("Content-Type")
+    ){
+
+        headers.set(
+            "Content-Type",
+            "application/json"
+        );
+
+    }
+
+
+    const response =
+        await fetch(
+            path,
+            {
+                ...options,
+                headers
+            }
+        );
+
+
+    if(
+        response.status === 401
+    ){
+
+        logout();
+
+        throw new Error(
+            "Session expired. Please sign in again."
+        );
+
+    }
+
+
+    return response;
+
+}
+
+
+/* ============================================================
+   CHAT UI
+   ============================================================ */
+
+function clearChat(){
+
+    $("chat").innerHTML = `
+
+        <div
+            class="welcome"
+            id="welcome"
+        >
+
+            <div class="big-logo">
+                CL
+            </div>
+
+            <h1>
+                CareerLens AI Assistant
+            </h1>
+
+            <p>
+                Ask career questions normally,
+                or attach your own career data
+                when you want deeper analysis.
+            </p>
+
+
+            <div class="suggestions">
+
+
+                <button
+                    class="suggestion"
+                    data-q="What skills should I learn for an AI Engineer career?"
+                >
+
+                    <b>
+                        Explore a career
+                    </b>
+
+                    <span>
+                        Get a practical career roadmap.
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="suggestion"
+                    data-q="How can I prepare for a technical interview?"
+                >
+
+                    <b>
+                        Prepare for interviews
+                    </b>
+
+                    <span>
+                        Get interview preparation guidance.
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="suggestion"
+                    data-q="What is the difference between a Data Scientist and an AI Engineer?"
+                >
+
+                    <b>
+                        Compare career paths
+                    </b>
+
+                    <span>
+                        Understand different technical roles.
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="suggestion"
+                    data-q="Analyze my career dataset and identify useful patterns."
+                >
+
+                    <b>
+                        Analyze my data
+                    </b>
+
+                    <span>
+                        Attach a dataset first, then ask CareerLens to analyze it.
+                    </span>
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    document
+        .querySelectorAll(
+            ".suggestion"
+        )
+        .forEach(button => {
+
+            button.onclick = () =>
+                sendMessage(
+                    button.dataset.q
+                );
+
+        });
+
+
+    updateAttachmentUI();
+
+}
+
+
+function addMsg(
+    role,
+    text,
+    error = false
+){
+
+    const row =
+        document.createElement(
+            "div"
+        );
+
+    row.className =
+        "msg " + role;
+
+
+    const avatar =
+        role === "assistant"
+            ? `<div class="avatar">CL</div>`
+            : "";
+
+
+    row.innerHTML =
+        avatar +
+        `<div class="bubble ${
+            error
+                ? "error"
+                : ""
+        }"></div>`;
+
+
+    row.querySelector(
+        ".bubble"
+    ).textContent =
+        text;
+
+
+    $("chat").appendChild(
+        row
+    );
+
+
+    $("chatScroll").scrollTop =
+        $("chatScroll").scrollHeight;
+
+}
+
+
+function typing(){
+
+    const row =
+        document.createElement(
+            "div"
+        );
+
+    row.className =
+        "msg assistant";
+
+    row.id =
+        "typing";
+
+
+    row.innerHTML = `
+
+        <div class="avatar">
+            CL
+        </div>
+
+        <div class="bubble">
+            Thinking…
+        </div>
+
+    `;
+
+
+    $("chat").appendChild(
+        row
+    );
+
+
+    $("chatScroll").scrollTop =
+        $("chatScroll").scrollHeight;
+
+}
+
+
+/* ============================================================
+   SEND MESSAGE
+   ============================================================ */
+
+async function sendMessage(text){
+
+    const q =
+        (
+            text ??
+            $("input").value
+        ).trim();
+
+
+    if(
+        !q ||
+        sending
+    ){
+
+        return;
+
+    }
+
+
+    sending =
+        true;
+
+    $("send").disabled =
+        true;
+
+
+    const welcome =
+        $("welcome");
+
+
+    if(welcome){
+
+        welcome.remove();
+
+    }
+
+
+    addMsg(
+        "user",
+        q
+    );
+
+
+    $("input").value =
+        "";
+
+    resize();
+
+
+    typing();
+
+
+    try{
+
+        const body = {
+
+            message:q,
+
+            session_id:
+                sessionId
+
+        };
+
+
+        /*
+         * IMPORTANT:
+         *
+         * document_id is sent ONLY when
+         * the user attached a dataset.
+         *
+         * Normal chat has no document_id.
+         */
+
+        if(
+            attachedDataset &&
+            attachedDataset.id
+        ){
+
+            body.document_id =
+                attachedDataset.id;
+
+        }
+
+
+        const response =
+            await api(
+                "/api/chat",
+                {
+                    method:"POST",
+
+                    body:
+                        JSON.stringify(
+                            body
+                        )
+                }
+            );
+
+
+        const data =
+            await readJson(
+                response
+            );
+
+
+        $("typing")?.remove();
+
+
+        if(
+            !response.ok
+        ){
+
+            throw new Error(
+                data.error ||
+                "Chat failed."
+            );
+
+        }
+
+
+        sessionId =
+            data.session_id ||
+            sessionId;
+
+
+        sessionStorage.setItem(
+            "sessionId",
+            sessionId
+        );
+
+
+        addMsg(
+            "assistant",
+            data.reply
+        );
+
+
+    }catch(error){
+
+        $("typing")?.remove();
+
+
+        addMsg(
+            "assistant",
+            error.message,
+            true
+        );
+
+
+    }finally{
+
+        sending =
+            false;
+
+        $("send").disabled =
+            false;
+
+        $("input").focus();
+
+    }
+
+}
+
+
+/* ============================================================
+   TEXTAREA
+   ============================================================ */
+
+$("send").onclick =
+    () => sendMessage();
+
+
+$("input").addEventListener(
+    "keydown",
+    event => {
+
+        if(
+            event.key === "Enter" &&
+            !event.shiftKey
+        ){
+
+            event.preventDefault();
+
+            sendMessage();
+
+        }
+
+    }
+);
+
+
+$("input").addEventListener(
+    "input",
+    resize
+);
+
+
+function resize(){
+
+    $("input").style.height =
+        "auto";
+
+    $("input").style.height =
+        Math.min(
+            $("input").scrollHeight,
+            150
+        ) + "px";
+
+}
+
+
+/* ============================================================
+   ATTACHMENT UI
+   ============================================================ */
+
+function attachDataset(dataset){
+
+    attachedDataset = {
+        id:dataset.id,
+        filename:dataset.filename,
+        rows:dataset.rows,
+        columns:dataset.columns
+    };
+
+
+    updateAttachmentUI();
+
+}
+
+
+function removeDataset(){
+
+    attachedDataset =
+        null;
+
+
+    updateAttachmentUI();
+
+}
+
+
+function updateAttachmentUI(){
+
+    const bar =
+        $("attachmentBar");
+
+
+    if(
+        attachedDataset
+    ){
+
+        bar.classList.add(
+            "active"
+        );
+
+
+        $("attachmentName")
+            .textContent =
+                attachedDataset.filename;
+
+
+        $("attachmentMeta")
+            .textContent =
+                `${attachedDataset.rows} rows · ` +
+                `${attachedDataset.columns} columns · ` +
+                `attached to this chat`;
+
+
+        $("composerHint")
+            .textContent =
+                "CareerLens will use this dataset for your next questions.";
+
+
+    }else{
+
+        bar.classList.remove(
+            "active"
+        );
+
+
+        $("composerHint")
+            .textContent =
+                "Ask career questions normally. Attach your data when you want CareerLens to analyze it.";
+
+    }
+
+}
+
+
+$("removeAttachment").onclick =
+    removeDataset;
+
+
+$("attachButton").onclick =
+    () => {
+
+        $("uploadModal")
+            .classList
+            .remove("hidden");
+
+        $("fileInput").value =
+            "";
+
+        $("uploadStatus")
+            .textContent =
+            "";
+
+    };
+
+
+/* ============================================================
+   DATASET LIST
+   ============================================================ */
+
+async function loadFiles(){
+
+    const response =
+        await api(
+            "/api/files"
+        );
+
+
+    const data =
+        await readJson(
+            response
+        );
+
+
+    if(
+        !response.ok
+    ){
+
+        throw new Error(
+            data.error ||
+            "Could not load datasets."
+        );
+
+    }
+
+
+    const files =
+        data.files || [];
+
+
+    if(
+        files.length === 0
+    ){
+
+        $("fileList").innerHTML = `
+
+            <div class="sub">
+                No datasets yet.
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    $("fileList").innerHTML =
+        files.map(file => {
+
+            const filename =
+                escapeHtml(
+                    file.filename
+                );
+
+
+            const isAttached =
+                attachedDataset &&
+                attachedDataset.id ===
+                    file.id;
+
+
+            return `
+
+                <div
+                    class="file"
+                    data-file-id="${escapeHtml(file.id)}"
+                >
+
+                    <div
+                        class="file-name"
+                        title="${filename}"
+                    >
+                        ${filename}
+                    </div>
+
+                    <div class="file-meta">
+                        ${file.rows} rows ·
+                        ${file.columns} columns
+                    </div>
+
+
+                    <div class="file-actions">
+
+                        <button
+                            class="file-action attach-file"
+                        >
+                            ${
+                                isAttached
+                                    ? "Attached"
+                                    : "Attach"
+                            }
+                        </button>
+
+
+                        <button
+                            class="file-action delete-file"
+                        >
+                            Delete
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }).join("");
+
+
+    document
+        .querySelectorAll(
+            ".file"
+        )
+        .forEach(element => {
+
+            const id =
+                element.dataset.fileId;
+
+
+            const file =
+                files.find(
+                    item =>
+                        item.id === id
+                );
+
+
+            element
+                .querySelector(
+                    ".attach-file"
+                )
+                .onclick =
+                    event => {
+
+                        event.stopPropagation();
+
+                        attachDataset(
+                            file
+                        );
+
+                    };
+
+
+            element
+                .querySelector(
+                    ".delete-file"
+                )
+                .onclick =
+                    async event => {
+
+                        event.stopPropagation();
+
+                        await deleteDataset(
+                            file
+                        );
+
+                    };
+
+        });
+
+}
+
+
+async function deleteDataset(
+    file
+){
+
+    const confirmed =
+        window.confirm(
+            `Delete "${file.filename}"? This will remove the stored dataset from your account.`
+        );
+
+
+    if(!confirmed){
+
+        return;
+
+    }
+
+
+    try{
+
+        const response =
+            await api(
+                "/api/files/" +
+                encodeURIComponent(
+                    file.id
+                ),
+                {
+                    method:"DELETE"
+                }
+            );
+
+
+        const data =
+            await readJson(
+                response
+            );
+
+
+        if(
+            !response.ok
+        ){
+
+            throw new Error(
+                data.error ||
+                "Could not delete dataset."
+            );
+
+        }
+
+
+        if(
+            attachedDataset &&
+            attachedDataset.id === file.id
+        ){
+
+            removeDataset();
+
+        }
+
+
+        await loadFiles();
+
+
+    }catch(error){
+
+        alert(
+            error.message
+        );
+
+    }
+
+}
+
+
+function escapeHtml(value){
+
+    return String(value)
+        .replace(
+            /[&<>"']/g,
+            character => ({
+
+                "&":"&amp;",
+                "<":"&lt;",
+                ">":"&gt;",
+                '"':"&quot;",
+                "'":"&#039;"
+
+            })[character]
+        );
+
+}
+
+
+/* ============================================================
+   UPLOAD
+   ============================================================ */
+
+$("openUpload").onclick =
+    () => {
+
+        $("uploadModal")
+            .classList
+            .remove("hidden");
+
+        $("fileInput").value =
+            "";
+
+        $("uploadStatus")
+            .textContent =
+            "";
+
+    };
+
+
+$("closeUpload").onclick =
+    () => {
+
+        $("uploadModal")
+            .classList
+            .add("hidden");
+
+    };
+
+
+$("uploadBtn").onclick =
+    async () => {
+
+        const file =
+            $("fileInput")
+                .files[0];
+
+
+        if(!file){
+
+            $("uploadStatus")
+                .textContent =
+                "Choose a file first.";
+
+            return;
+
+        }
+
+
+        const formData =
+            new FormData();
+
+
+        formData.append(
+            "file",
+            file
+        );
+
+
+        $("uploadBtn").disabled =
+            true;
+
+
+        $("uploadStatus")
+            .textContent =
+            "Uploading → Pandas → Firestore…";
+
+
+        try{
+
+            const response =
+                await api(
+                    "/api/files/upload",
+                    {
+                        method:"POST",
+                        body:formData
+                    }
+                );
+
+
+            const data =
+                await readJson(
+                    response
+                );
+
+
+            if(
+                !response.ok
+            ){
+
+                throw new Error(
+                    data.error ||
+                    "Upload failed."
+                );
+
+            }
+
+
+            const dataset =
+                data.document;
+
+
+            /*
+             * Automatically attach the newly uploaded
+             * dataset to the current chat.
+             */
+
+            attachDataset(
+                dataset
+            );
+
+
+            $("uploadStatus")
+                .innerHTML = `
+                    <span class="success-text">
+                        ✓ ${escapeHtml(dataset.filename)}
+                        added and attached.
+                    </span>
+                `;
+
+
+            await loadFiles();
+
+
+            setTimeout(
+                () => {
+
+                    $("uploadModal")
+                        .classList
+                        .add("hidden");
+
+                },
+                900
+            );
+
+
+        }catch(error){
+
+            $("uploadStatus")
+                .textContent =
+                error.message;
+
+        }finally{
+
+            $("uploadBtn").disabled =
+                false;
+
+        }
+
+    };
+
+
+$("refreshFiles").onclick =
+    () => {
+
+        loadFiles()
+            .catch(
+                error =>
+                    console.error(error)
+            );
+
+    };
+
+
+/* ============================================================
+   NEW CHAT
+   ============================================================ */
+
+$("newChat").onclick =
+    () => {
+
+        sessionId =
+            crypto.randomUUID();
+
+
+        sessionStorage.setItem(
+            "sessionId",
+            sessionId
+        );
+
+
+        attachedDataset =
+            null;
+
+
+        clearChat();
+
+
+        $("input").focus();
+
+    };
+
+
+/* ============================================================
+   LOGOUT
+   ============================================================ */
+
+$("logout").onclick =
+    logout;
+
+
+function logout(){
+
+    token =
+        "";
+
+    email =
+        "";
+
+    attachedDataset =
+        null;
+
+
+    sessionStorage.clear();
+
+
+    $("app")
+        .classList
+        .add("hidden");
+
+
+    $("authModal")
+        .classList
+        .remove("hidden");
+
+
+    $("email").value =
+        "";
+
+    $("password").value =
+        "";
+
+
+    setAuthMode(
+        "login"
+    );
+
+}
+
+
+/* ============================================================
+   ENTER APPLICATION
+   ============================================================ */
+
+async function enterApp(){
+
+    $("authModal")
+        .classList
+        .add("hidden");
+
+
+    $("app")
+        .classList
+        .remove("hidden");
+
+
+    $("accountEmail")
+        .textContent =
+        email;
+
+
+    $("avatar")
+        .textContent =
+        (
+            email[0] ||
+            "U"
+        ).toUpperCase();
+
+
+    attachedDataset =
+        null;
+
+
+    clearChat();
+
+
+    await loadFiles();
+
+}
+
+
+/* ============================================================
+   START
+   ============================================================ */
+
+(async () => {
+
+    resize();
+
+
+    if(
+        token &&
+        email
+    ){
+
+        try{
+
+            await enterApp();
+
+        }catch(error){
+
+            console.error(
+                error
+            );
+
+            logout();
+
+        }
+
+    }else{
+
+        setAuthMode(
+            "login"
+        );
+
+    }
+
+})();
+
+</script>
+
+</body>
+
+</html>

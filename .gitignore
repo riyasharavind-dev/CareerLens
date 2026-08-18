@@ -1,0 +1,26 @@
+# Environment secrets
+.env
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Firebase credentials
+firebase-key.json
+*-firebase-adminsdk*.json
+
+# Local development
+instance/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+Flask
+firebase-admin
+google-genai
+gunicorn
+pandas
+openpyxl
+xlrd
+requests
+python-dotenv
